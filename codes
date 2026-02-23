@@ -1,0 +1,166 @@
+// 1)
+// split function that forms a map
+// Three inputs: string input (text), string key and int number as reference
+
+void split(const string& input, string& key, int& number) {
+    size_t colon_position = input.find(":");
+    if (colon_position != string::npos) {
+            // If colon is found, split a key and a number
+            key = input.substr(0, colon_position); // Key
+            number = stoi(input.substr(colon_position + 1)); // Number
+        }
+}
+
+// 2)
+// Split function if you wanna separate words by space
+
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <vector>
+
+int main() {
+    string text = "I'm on a highway to hell";
+    vector<string> words;
+    istringstream iss(text);
+    string word;
+
+    while (iss >> word) {
+        words.push_back(word);
+    }
+
+    // Tulostetaan sanavektori
+    for (const string& w : words) {
+        cout << w << endl;
+    }
+
+    return 0;
+}
+
+
+// 3)
+// Split function (a)
+// if you have inserted a separator in main, put char markki as a parameter
+
+vector <string> split(string& merkkijono, char merkki, bool tyhjatohitetaan = false) {
+
+    vector <string> vektori;
+    string osa;
+
+    for (char x : merkkijono) {
+        if (x == merkki) {
+            if (tyhjatohitetaan && osa.empty()) { // menee tähän tehtävän kakkos osassa (ei sisällytetä tyhjiä rivejä)
+
+            } else {
+                vektori.push_back(osa);
+            }
+            osa.clear();
+        } else {
+            osa += x;
+        }
+    }
+
+    if (tyhjatohitetaan && osa.empty()) { //huomioi, että merkkijonon viimeinen merkki ei jää huomioimatta
+
+    } else {
+        vektori.push_back(osa);
+    }
+
+    return vektori;
+
+    }
+
+
+// 4)
+// Split function (b) (assistent)
+
+vector<string> split(string input, char separator, bool ignore_empty = false) {
+    vector<string> result; // result
+    string tmp = input; // part that is needed in algorithm
+    string word = "";
+
+    while ( tmp.find(separator) != string::npos) { // finding separator as long as it does not find it
+        word = tmp.substr(0, tmp.find(separator)); // Saved the word before separator
+        tmp = tmp.substr(tmp.find(separator)+1, tmp.size()); // +1 since we do not want separator to new one
+        if (not ignore_empty and word.empty()) {
+            result.push_back(word);
+        }
+    }
+
+    if (not ignore_empty and tmp.empty()) {
+            result.push_back(tmp);
+        }
+
+    return result;
+}
+
+
+// 5)
+// Alkion kuulumista joukkoon voidaan tutkia find-metodilla
+
+if ( laiva_on_lastattu.find(sana) == laiva_on_lastattu.end() ) {
+    laiva_on_lastettu.insert(sana);
+    cout << "Ok!" << endl;
+} else {
+    cout << "Hävisit, " << sana << " oli jo lastattu!" << endl;
+}
+
+
+// 6)
+// Jos hakuavainta ei löydy map:istä, tuloksena on poikkeus ja ohjelman suorituksen päättyminen
+// Kannattaa tehdä alla oleva tarkastus ennen
+
+if ( dictionary_3.find(word) != dictionary_3.end() ) { // Word was found in map
+    cout << dictionary_3.at(word) << endl;
+} else {
+    // Word is not in map
+    cout << "Error! Unknown word" << endl;
+}
+
+// 6)
+// Tulosta map rakenteen avain-arvo pareja (avain = string, arvo = set<int>)
+// Ohjelmointi 2 kurssin 5. viikon wordcount-tehtävä
+
+map<string, set<int>> words;
+
+for ( map<string, set<int>>::iterator i = words.begin() ;
+      i != words.end() ; ++i; ) {
+
+    cout << i->first << " ";
+    cout << i->second.size() << ": ";
+
+    for ( set<int>::const_iterator j = i->second.begin();
+          j != i->second.end() ; ++j; ) {
+              if ( j != i->second.begin() ) {
+                  cout << ", ";
+              }
+          }   cout << *j; 
+          cout << endl;  
+} 
+
+// 7)
+// Suurin yhteinen tekijä funktio (rekursiivinen, huom häntärekursiivinen)
+
+#include <iostream>
+
+using namespace std;
+
+int gcd(int a, int b) {
+    if (a == b) {
+        return a;
+    } else if (a > b) {
+        return gcd(a-b, b);
+    } else {
+        return gcd(b-a,a);
+    }
+}
+
+int main() {
+    cout << "Enter two numbers: ";
+    int x, y;
+    cin >> x;
+    cin >> y;
+    cout << gcd(x,y) << endl;
+    return 0;
+}
+
